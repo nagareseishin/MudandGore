@@ -1,3 +1,5 @@
+NOTICE: Mud and Gore is a violent mod, even so for Mud and Blood. Gone are the ham-esque meat chunks: soldiers will writhe in pain, throw up from being near blasts due to brain injuries, get dynamically shot or blown to pieces, and rot or freeze depending on the environment. I am surprised codex even worked on this, the amount of variations, sprites, and complex animations covered with a minimal impact (at least for me) on performance is really crazy. This and RealUniform were the first mods I had codex churn out for MnB 1.0's Quartermaster. For me, the game feels a lot more immersive with this and RealUniform. This was originally based off artwork I made in 2023
+
 # Mud and Gore 0.4.0
 Experimental QuarterMaster mod for Mud and Blood 1.0. Contains graphic combat effects.
 
