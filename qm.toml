@@ -1,11 +1,11 @@
 [manifest]
-version = "0.4.0"
+version = "0.19.4"
 priority = 55
 
 [publish]
 repository = "nagareseishin/MudandGore"
 asset = "MudAndGore.zip"
-summary = "Overhauled gore effects, no more cartoonish gibs. Blood pooling and new fire deaths"
+summary = "Battlefield wounds, persistent casualties, blood effects, decomposition and casualty voices. Supports seasonal gun crew uniforms with RealUniform."
 image = "preview.png"
 
 [[patches]]
