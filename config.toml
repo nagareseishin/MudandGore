@@ -1,0 +1,444 @@
+name = "Mud and Gore"
+
+[[options]]
+id = "mgpresets_defaults"
+label = "Reset to default settings"
+type = "button"
+button_text = "Apply"
+on_click = "MGPresets.defaults"
+description = "Restore the original settings for this mod, including all submenus."
+
+[[options]]
+id = "mgpresets_vanilla"
+label = "Set to vanilla settings"
+type = "button"
+button_text = "Apply"
+on_click = "MGPresets.vanilla"
+description = "Use the game rules for new events and deployments. Existing save data is preserved."
+
+[[options]]
+id = "wounds"
+label = "Wounds and blood pools"
+type = "checkbox"
+default = true
+description = "Enable wound effects on soldiers and directional blood pools on new deaths."
+
+[[options]]
+id = "tread_damage"
+label = "Vehicle tracks"
+type = "checkbox"
+default = true
+description = "Show where moving tank or half-track treads cross a casualty. Uses the same uniform and facing. New impacts only."
+
+[[options]]
+id = "battle_effects"
+label = "Blood effects and performance"
+type = "submenu"
+description = "Set rendering limits, spray intensity and how long stains last."
+
+[[options]]
+id = "render_budget"
+label = "Effects budget"
+type = "cycle"
+default = 2
+submenu = "battle_effects"
+description = "Limits simultaneous sprays and the number of cached soldiers. Start with Performance on crowded maps."
+options = [1, 2, 3]
+labels = ["Performance", "Balanced", "Cinematic"]
+
+[[options]]
+id = "settled_cache"
+label = "Cache settled casualties"
+type = "checkbox"
+default = true
+submenu = "battle_effects"
+description = "Reuse still images after the pose settles. Turn off for comparison or to save graphics memory."
+
+[[options]]
+id = "stock_blood"
+label = "Show original red splashes"
+type = "checkbox"
+default = false
+submenu = "battle_effects"
+description = "Restore the stock blood effects alongside the new effects."
+
+[[options]]
+id = "bleeding"
+label = "Impact spray and pulses"
+type = "checkbox"
+default = true
+submenu = "battle_effects"
+description = "Directional blood drops on impact and renewed pulses from severe wounds. Requires Wounds and blood pools."
+
+[[options]]
+id = "flow_strength"
+label = "Spray intensity"
+type = "cycle"
+default = 100
+submenu = "battle_effects"
+description = "Adjust the amount of blood sprayed. Damage is unchanged."
+options = [50, 75, 100, 125, 150]
+labels = ["50%", "75%", "100%", "125%", "150%"]
+
+[[options]]
+id = "drop_seconds"
+label = "Droplet lifetime"
+type = "cycle"
+default = 45
+submenu = "battle_effects"
+description = "Dry ground droplets fade out within this time."
+options = [15, 45, 90]
+labels = ["15 seconds", "45 seconds", "90 seconds"]
+
+[[options]]
+id = "step_seconds"
+label = "Bloody footprints"
+type = "cycle"
+default = 60
+submenu = "battle_effects"
+description = "Time before the last trace of a footprint or crawling trail disappears."
+options = [15, 30, 60, 120, 180]
+labels = ["15 seconds", "30 seconds", "1 minute", "2 minutes", "3 minutes"]
+
+[[options]]
+id = "water_blood"
+label = "Blood in water"
+type = "checkbox"
+default = true
+submenu = "battle_effects"
+description = "Translucent spreading stains inside recognized water and river boundaries."
+
+[[options]]
+id = "water_seconds"
+label = "Water dispersal"
+type = "cycle"
+default = 28
+submenu = "battle_effects"
+description = "How quickly blood disperses in water."
+options = [12, 28, 60]
+labels = ["12 seconds", "28 seconds", "60 seconds"]
+
+[[options]]
+id = "dry_pools"
+label = "Fade pools during decay"
+type = "checkbox"
+default = true
+submenu = "battle_effects"
+description = "Ground pools fade as the body decays and disappear by stage four."
+
+[[options]]
+id = "living_wounds"
+label = "Wounds on living soldiers"
+type = "checkbox"
+default = true
+description = "Keep blood and bandages on the same soldier through aiming, going prone and falling. Requires Wounds and blood pools. Visual only."
+
+[[options]]
+id = "bandage_delay"
+label = "Bandages after healing"
+type = "cycle"
+options = [0, 3, 6, 12, 20]
+labels = ["Immediately", "3 seconds", "6 seconds", "12 seconds", "20 seconds"]
+default = 6
+description = "How long after health returns before a dressing covers the treated wound. Requires Wounds on living soldiers. Pausing stops the timer."
+
+[[options]]
+id = "cover_poses"
+label = "Casualties in cover"
+type = "checkbox"
+default = true
+description = "Slump against sandbags, fall inside trenches or catch on barbed wire. Keeps pools inside cover. Wounded poses use While bleeding out. Turn off for open-ground poses everywhere."
+
+[[options]]
+id = "fragment_wounds"
+label = "Shrapnel wounds"
+type = "checkbox"
+default = true
+description = "Show small perforations from grenades. Strong artillery and mortar fragments can remove a limb on death. Includes Garands and Sturmzug fragments. Visual only. Requires Wounds and blood pools."
+
+[[options]]
+id = "casualty_volume"
+label = "Casualty voices"
+type = "cycle"
+options = [0, 6, 12, 18, 24, 40, 60, 80, 100]
+labels = ["Off", "Very low (6%)", "Low (12%)", "Medium (18%)", "24%", "40%", "60%", "80%", "100%"]
+default = 100
+description = "Maximum volume of the extra voices. One at a time, quieter at a distance. Combat sounds and the game's own voice levels are unchanged."
+
+[[options]]
+id = "casualty_set"
+label = "Casualty sound set"
+type = "cycle"
+options = [0, 1, 2]
+labels = ["Game voices", "Mixed", "New sounds"]
+default = 1
+description = "Mixed includes Mud and Blood 2 hit reactions. New sounds favors recorded casualty calls. Your own clips have priority."
+
+[[options]]
+id = "casualty_interval"
+label = "Voice spacing"
+type = "cycle"
+options = [2, 4, 8]
+labels = ["2 seconds", "4 seconds", "8 seconds"]
+default = 4
+description = "Minimum gap between the start of two added casualty sounds across the battlefield."
+
+[[options]]
+id = "blood_smears"
+label = "Blood smears"
+type = "cycle"
+options = [0, 60, 100, 140]
+labels = ["Off", "Light", "Standard", "Heavy"]
+default = 100
+description = "Blood soaks into uniforms and streaks across exposed skin. Hands pick up blood during wound holds. Changes the area and intensity of stains without enlarging bullet holes or ground pools."
+
+[[options]]
+id = "fallen_poses"
+label = "Fallen poses"
+type = "cycle"
+options = [1, 2, 3, 0]
+labels = ["Mixed", "On back", "Face down", "Original"]
+default = 1
+description = "Choose how intact bodies settle after the last reaction. Mixed includes the original pose and keeps soldiers who crawled on their backs face up. Applies to new deaths."
+
+[[options]]
+id = "stun_vomit"
+label = "Vomiting after blast stun"
+type = "cycle"
+options = [0, 8, 20, 50, 100]
+labels = ["Off", "Rare (8%)", "Occasional (20%)", "Often (50%)", "Always for testing"]
+default = 8
+description = "One chance when a nearby artillery shell, heavy mortar or bomb stuns a soldier who stays on his feet or goes prone. The reaction stops when the stun ends."
+
+[[options]]
+id = "downed_vomit"
+label = "Vomiting when wounded"
+type = "cycle"
+options = [0, 5, 15, 30, 100]
+labels = ["Off", "Rare", "Occasional", "Often", "Always for testing"]
+default = 5
+description = "One roll on entering bleed-out. Rare gives 5% for heavy blasts or gas, 3% for lighter fragments or mines, and 1% for gunshots or melee. Treatment stops the reaction."
+
+[[options]]
+id = "bleed_poses"
+label = "While bleeding out"
+type = "cycle"
+options = [0, 1, 2, 3]
+labels = ["Off", "Holds only", "Mixed", "Frequent crawl"]
+default = 2
+description = "Mixed alternates prone pulls with pauses and side rolls. Frequent crawl shortens rest periods. Holds only keeps the soldier in place."
+
+[[options]]
+id = "seek_safety"
+label = "Crawl toward safety"
+type = "checkbox"
+default = true
+description = "In Mixed and Frequent crawl, wounded soldiers move toward nearby friendlies or cover, or crawl a short distance back on their own. Off keeps them in place while the poses play."
+
+[[options]]
+id = "live_reactions"
+label = "Nonfatal hit reactions"
+type = "cycle"
+options = [0, 1, 2]
+labels = ["Off", "Mixed", "Frequent"]
+default = 1
+description = "Living soldiers sometimes clutch a wound. Torso hits can cause spitting or vomiting. Requires Wounds on living soldiers."
+
+[[options]]
+id = "poses"
+label = "Stepped gunshot poses"
+type = "cycle"
+options = [0, 1, 2, 3]
+labels = ["Off", "By wound", "Throat grab", "Chest clutch"]
+default = 1
+description = "Use the wound location, disable reactions or try a specific upper-body pose."
+
+[[options]]
+id = "crawl_reactions"
+label = "Wounded crawl on death"
+type = "cycle"
+options = [0, 1, 2]
+labels = ["Off", "Mixed", "All eligible"]
+default = 1
+description = "By wound mode can include prone pulls, side rolls and wound holds. Movement after death is visual only."
+
+[[options]]
+id = "chest_blood"
+label = "Blood when coughing"
+type = "checkbox"
+default = true
+description = "Show blood at the mouth during chest and face holds, including crawls."
+
+[[options]]
+id = "pose_turns"
+label = "Head turns during a pose"
+type = "cycle"
+options = [0, 1, 2]
+labels = ["Never", "Sometimes", "Always"]
+default = 1
+description = "Switch between two fixed head profiles while the arm holds its pose."
+
+[[options]]
+id = "death_seconds"
+label = "Dying animation length"
+type = "cycle"
+options = [0, 10, 15, 20, 25, 30, 45, 60, 90, 120]
+labels = ["By wound", "10 seconds", "15 seconds", "20 seconds", "25 seconds", "30 seconds", "45 seconds", "60 seconds", "90 seconds", "120 seconds"]
+default = 0
+description = "Chest 26–50 seconds, arm or hand 36–65, throat or leg 54–90. A fixed time overrides those ranges."
+
+[[options]]
+id = "death_frequency"
+label = "Reaction frequency"
+type = "cycle"
+options = [0, 25, 50, 100]
+labels = ["By wound", "25%", "50%", "All eligible"]
+default = 0
+description = "Use the wound to set the chance, or pick a fixed percentage. An immediate fatal head hit skips the pose."
+
+[[options]]
+id = "trauma"
+label = "Severe impact details"
+type = "checkbox"
+default = true
+description = "Add torn tissue, broken joints, helmet movement and bleeding on severe wounds."
+
+[[options]]
+id = "melee_marks"
+label = "Hand-to-hand wounds"
+type = "checkbox"
+default = true
+description = "Show cuts and punctures after melee hits and on fallen soldiers."
+
+[[options]]
+id = "back_pool"
+label = "Blood beneath the body"
+type = "cycle"
+options = [0, 80, 100, 125]
+labels = ["Original", "Small", "Standard", "Large"]
+default = 100
+description = "Spread blood beneath the shoulders and back on gunshot deaths. Original restores the 0.6.1 pools. Bullet marks stay the same size."
+
+[[options]]
+id = "blasts"
+label = "Replace gib effects"
+type = "checkbox"
+default = true
+description = "Scatter pieces of the casualty’s uniform with stepped flight, bounce and landing. Direct hits throw pieces farther."
+
+[[options]]
+id = "partial_blasts"
+label = "Partial blast wounds"
+type = "checkbox"
+default = true
+description = "Nearby explosives can remove limbs from fallen and dying soldiers. Range, cover and blast type affect the outcome. Requires Replace gib effects and Follow-up wounds. Visual only."
+
+[[options]]
+id = "spread"
+label = "Fragment spread"
+type = "cycle"
+options = [70,100,150]
+labels = ["Short", "Standard", "Long"]
+default = 100
+
+[[options]]
+id = "trace"
+label = "Log effect names"
+type = "checkbox"
+default = false
+description = "Report the names of effects emitted during gib calls in the Quartermaster log."
+
+[[keybinds]]
+id = "mud_and_gore_view"
+name = "Toggle casualty preview"
+category = "Display"
+tab = "Mud and Gore"
+default = "f8"
+modifiers = ["ctrl"]
+description = "Preview living wounds, dressings, cover poses, shrapnel, fallen soldiers and fire reactions. Does not pause a battle."
+on_trigger = "MudAndGore.toggle"
+
+[[options]]
+id = "snow_seconds"
+label = "Snow accumulation"
+type = "cycle"
+default = 0
+description = "Off by default. Select how long falling snow takes to cover exposed remains. Clear weather pauses accumulation."
+options = [0, 60, 120, 180, 240, 300, 600]
+labels = ["Off", "60 s", "120 s", "180 s", "240 s", "300 s", "600 s"]
+
+[[options]]
+id = "smoulder_seconds"
+label = "Smouldering time"
+type = "cycle"
+default = 60
+description = "Smoke after the flames die down."
+options = [0, 15, 30, 45, 60, 90, 120]
+labels = ["Off", "15 s", "30 s", "45 s", "60 s", "90 s", "120 s"]
+show_if = { id = "burns", value = true }
+
+[[options]]
+id = "burn_seconds"
+label = "Burning movement"
+type = "cycle"
+default = 16
+description = "Average duration of the ground animation. Individual timing varies."
+options = [6, 10, 16, 20, 25, 30]
+labels = ["6 s", "10 s", "16 s", "20 s", "25 s", "30 s"]
+show_if = { id = "burns", value = true }
+
+[[options]]
+id = "burns"
+label = "Burning casualties"
+type = "checkbox"
+default = true
+description = "Runners flail through repeated flame hits before collapsing. Gunfire and blasts can interrupt them. Troops in cover retain their sheltered poses."
+
+[[options]]
+id = "repeat_hits"
+label = "Follow-up wounds"
+type = "checkbox"
+default = true
+description = "Show up to two small impact marks. Continued hits remove pieces of the body. Damage and targeting stay unchanged."
+
+[[options]]
+id = "burial"
+label = "Bury friendly dead"
+type = "checkbox"
+default = true
+description = "Idle troops cover one nearby friendly body and its fragments with earth. Turning this off shows the original bodies."
+
+[[options]]
+id = "burial_time"
+label = "Time beside body"
+type = "cycle"
+options = [45, 60, 90, 120, 180, 300]
+labels = ["45 seconds", "1 minute", "90 seconds", "2 minutes", "3 minutes", "5 minutes"]
+default = 45
+description = "Uninterrupted idle time within 56 map units. Moving or fighting resets the timer."
+show_if = { id = "burial", value = true }
+
+[[options]]
+id = "decay"
+label = "Body decay begins"
+type = "cycle"
+options = [0, 180, 720, 5100]
+labels = ["Off", "Fast / 3 min", "Normal / 12 min", "Realistic / 85 min"]
+default = 720
+description = "Only exposed flesh decays. First bone appears at 5 times the selected delay. The last stage takes 10 times the delay. Paused time does not count."
+
+[[options]]
+id = "seasonal_decay"
+label = "Seasonal decay"
+type = "checkbox"
+default = true
+description = "Summer adds maggots during active decay. Winter darkens exposed skin with frostbite. Requires body decay."
+
+[[options]]
+id = "close_range"
+label = "Close range for rifle effects"
+type = "cycle"
+options = [100, 160, 240]
+labels = ["100 map units", "160 map units", "240 map units"]
+default = 160
+description = "Distance for severe close-range rifle wounds. No change to weapon damage or accuracy."

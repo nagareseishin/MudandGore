@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "mud_and_gore",
+  "name": "Mud and Gore",
+  "version": "0.20.1",
+  "game_version": ">=1.0",
+  "min_qm": "3.2.0",
+  "qm_features": [
+    "combat_events",
+    "decals",
+    "damage_hook",
+    "particles"
+  ],
+  "authors": [
+    "Nagare"
+  ],
+  "description": "Persistent wounds, seasonal casualties, blood effects and casualty voices. Includes prone rest poses, extended burning, smouldering and gradual snow cover.",
+  "load_priority": 55,
+  "relationships": {
+    "conflicts": {
+      "quiet_gore": "*"
+    },
+    "load_after": [
+      "german-side",
+      "modular-soldiers",
+      "field_uniforms",
+      "realuniform"
+    ]
+  },
+  "entry_patch": "qm.toml",
+  "homepage": "https://github.com/nagareseishin/MudandGore",
+  "update_keys": [
+    "GitHub:nagareseishin/MudandGore#MudAndGore.zip"
+  ],
+  "coop": "both",
+  "coopOwn": [
+    "casualty_set",
+    "casualty_interval",
+    "casualty_volume"
+  ]
+}

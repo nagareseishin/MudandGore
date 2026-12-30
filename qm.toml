@@ -1,0 +1,86 @@
+[manifest]
+version = "0.20.1"
+priority = 55
+
+[publish]
+repository = "nagareseishin/MudandGore"
+asset = "MudAndGore.zip"
+summary = "Persistent wounds, seasonal casualties, blood effects and casualty voices. Includes prone rest poses, extended burning, smouldering and gradual snow cover."
+image = "preview.png"
+
+[[patches]]
+[patches.module]
+id = "mud_and_gore:main"
+source = "effects.lua"
+name = "includes/mud_and_gore"
+before = "main.lua"
+
+[[patches]]
+[patches.copy]
+id = "mud_and_gore:load"
+target = "main.lua"
+position = "append"
+payload = '''
+MudAndGore = require("includes/mud_and_gore")
+MudAndGore.install()
+'''
+
+[[patches]]
+[patches.pattern]
+id = "mud_and_gore:corpse"
+target = "includes/urb_engine.lua"
+pattern = 'player.deco[#player.deco].name = dude.tag.."_dead"'
+position = "after"
+match_indent = true
+payload = "if MudAndGore then MudAndGore.body(dude, player.deco[#player.deco]) end"
+
+# Use the same two soldier draw sites as QuarterMaster's held equipment.
+# Skip a stock frame only when the casualty has a rendered replacement.
+[[patches]]
+[patches.regex]
+id = "mud_and_gore:burn_shadow"
+target = "includes/drawFiles.lua"
+pattern = '(love\.graphics\.draw\(frame, soldier\.x\+2, soldier\.y\+2, soldier\.rotation, 0\.5, 0\.5, w/2, h/2\))'
+position = "at"
+payload = 'if not (MudAndGore and MudAndGore.burnFrame(soldier,true,frame)) then ${1} end'
+times = 1
+
+[[patches]]
+[patches.regex]
+id = "mud_and_gore:burn_pose"
+target = "includes/drawFiles.lua"
+pattern = '(love\.graphics\.draw\(frame, soldier\.x, soldier\.y, soldier\.rotation, 0\.5, 0\.5, w/2, h/2\))'
+position = "at"
+payload = '''
+local pack_radio,pack_radio2,pack_flamer,pack_flamer2,engy_pack,engy_pack2,pack_frag = pack_radio,pack_radio2,pack_flamer,pack_flamer2,engy_pack,engy_pack2,pack_frag
+if not (MudAndGore and MudAndGore.burnFrame(soldier,false,frame)) then ${1}
+elseif MudAndGore.packLayers then
+    pack_radio,pack_radio2,pack_flamer,pack_flamer2,engy_pack,engy_pack2,pack_frag = MudAndGore.packLayers(soldier,pack_radio,pack_radio2,pack_flamer,pack_flamer2,engy_pack,engy_pack2,pack_frag)
+end
+'''
+times = 1
+
+[[patches]]
+[patches.regex]
+id = "mud_and_gore:burn_body"
+target = "includes/drawFiles.lua"
+pattern = 'love\.graphics\.draw\(frame, deco\.x,'
+position = "at"
+payload = 'love.graphics.draw((MudAndGore and MudAndGore.burnedDeco(deco) or frame), deco.x,'
+times = 1
+
+[[patches]]
+[patches.module]
+id = "mud_and_gore:presets"
+source = "presets.lua"
+name = "includes/mgpresets"
+before = "main.lua"
+
+[[patches]]
+[patches.copy]
+id = "mud_and_gore:preset_menu"
+target = "main.lua"
+position = "append"
+payload = """
+MGPresets = require("includes/mgpresets")
+"""
